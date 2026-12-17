@@ -560,13 +560,17 @@ const nm=p=>p[3+LI[lang]];
 const PH={
   // "di-lam":["Que nước hồng sâm 10–15ml, chụp nền trắng","Red ginseng drink sticks (10–15ml) on white","흰 배경의 홍삼 스틱(10–15ml)"],
   // "phu-nu":["Bộ collagen lựu, chụp nền trắng","Pomegranate collagen set on white","흰 배경의 석류 콜라겐 세트"],
-  "qua-bieu":["Set quà biếu doanh nghiệp, chụp nền trắng","Corporate gift sets on white","흰 배경의 기업 선물 세트"]};
+  // "qua-bieu":["Set quà biếu doanh nghiệp, chụp nền trắng","Corporate gift sets on white","흰 배경의 기업 선물 세트"]
+};
 const sgrid=document.getElementById('sgrid');
 // Đổi đường dẫn ảnh thứ hai của từng nhóm tại đây. Để trống nếu muốn tắt.
 const hoverImages = {
   "ong-ba": "img/sol/ong-ba-hover.png",
-  "gia-dinh": "img/anim/fresh-root.webp",
-  "tre-em": "img/anim/fresh-root.webp"
+  "gia-dinh": "img/sol/ong-ba-hover.png",
+  "di-lam": "img/sol/ong-ba-hover.png",
+  "phu-nu": "img/sol/ong-ba-hover.png",
+  "tre-em": "img/sol/ong-ba-hover.png",
+  "qua-bieu": "img/sol/ong-ba-hover.png"
 };
 const renderSol=()=>{const t=L[lang];sgrid.innerHTML=S.map(x=>{const w=x[lang];return `<div class="sc"><figure class="shot arch pk">${PH[x.k]?`<div class="ph"><span>${esc(t.photo)}</span><b>${esc(PH[x.k][LI[lang]])}</b><i>${esc(t.r45)}</i></div>`:`<img src="img/sol/${x.k}.jpg" alt="${esc(w[0])}" loading="lazy">${hoverImages[x.k] ? `<img class="ls" src="${esc(hoverImages[x.k])}" alt="" loading="lazy" onerror="this.remove()">` : ''}`}</figure><h3>${esc(w[0])}</h3><p>${esc(w[1])}</p></div>`}).join('')};
 
