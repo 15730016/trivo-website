@@ -1481,15 +1481,43 @@
                 height: min(64vw, 420px)
             }
         }
+
+        /* Hiệu ứng chuyển ảnh */
+        .gift .win img {
+            transition: opacity 0.6s ease, scale 0.9s ease;
+        }
+
+        /* Ẩn ảnh thứ hai */
+        .gift .win .img-hover {
+            opacity: 0;
+            scale: 1;
+            pointer-events: none;
+        }
+
+        /* Hiện ảnh thứ hai và zoom khi hover */
+        @media (hover: hover) {
+            .gift .win:hover .img-hover {
+                opacity: 1;
+                scale: 1.12;
+            }
+        }
     </style>
     <section class="gift" id="qua-tang">
         <div class="grid">
             <div class="win">
-                <img src="img/sol/qua-tang.jpg"
+                <!-- Ảnh mặc định -->
+                <img class="img-main"
+                     src="img/sol/qua-tang.jpg"
                      alt="Set quà sâm của Trivo"
                      data-alt-vi="Set quà sâm của Trivo"
                      data-alt-en="Trivo ginseng gift sets"
                      data-alt-ko="Trivo 인삼 선물 세트"
+                     loading="lazy">
+
+                <!-- Ảnh khi hover -->
+                <img class="img-hover"
+                     src="img/sol/qua-tang-hover.jpg"
+                     alt=""
                      loading="lazy">
             </div>
             <div class="txt">
@@ -1776,12 +1804,19 @@
                            data-ko="홍삼, 흑삼, 동충하초, 콜라겐, 정제 제품을 Trivo와 직접 거래하는 공장에서 생산합니다.">Hồng sâm, hắc sâm, đông trùng,
                             collagen và viên uống, sản xuất tại các nhà máy Trivo làm việc trực tiếp.</p></article>
                     <article class="st dk">
-                        <figure class="shot" style="aspect-ratio:2/1"><img src="img/ph/cang.jpg"
-                                                                           alt="Container hàng nhập khẩu từ Hàn Quốc mở cửa tại cảng, thùng hàng có nhãn phụ tiếng Việt"
-                                                                           data-alt-vi="Container hàng nhập khẩu từ Hàn Quốc mở cửa tại cảng, thùng hàng có nhãn phụ tiếng Việt"
-                                                                           data-alt-en="An open container of Korean imports at the port, cartons with Vietnamese labels"
-                                                                           data-alt-ko="항구에서 문을 연 한국 수입 컨테이너, 베트남어 라벨이 붙은 상자"
-                                                                           loading="lazy"></figure>
+                        <figure class="shot fcol" style="aspect-ratio:2/1">
+                            <img src="img/ph/cang.jpg"
+                                 alt="Container hàng nhập khẩu từ Hàn Quốc mở cửa tại cảng, thùng hàng có nhãn phụ tiếng Việt"
+                                 data-alt-vi="Container hàng nhập khẩu từ Hàn Quốc mở cửa tại cảng, thùng hàng có nhãn phụ tiếng Việt"
+                                 data-alt-en="An open container of Korean imports at the port, cartons with Vietnamese labels"
+                                 data-alt-ko="항구에서 문을 연 한국 수입 컨테이너, 베트남어 라벨이 붙은 상자"
+                                 loading="lazy">
+                            <img class="in" src="img/ph/cang-hover.jpg"
+                                 alt="Sản phẩm nhập khẩu chính ngạch có công bố, tem phụ tiếng Việt rõ ràng minh bạch"
+                                 data-alt-vi="Sản phẩm nhập khẩu chính ngạch có công bố, tem phụ tiếng Việt rõ ràng minh bạch"
+                                 data-alt-en="Officially imported products with proper product declarations and clear, transparent Vietnamese supplementary labeling."
+                                 data-alt-ko="정식 수입 절차를 거친 제품으로, 제품 신고 서류를 갖추고 있으며 명확하고 투명한 베트남어 보조 라벨이 부착되어 있습니다." loading="lazy">
+                        </figure>
                         <span class="k" data-en="Import" data-ko="수입">Nhập khẩu</span>
                         <h3 data-en="Official import, fully registered" data-ko="정식 수입, 서류 완비">Chính ngạch, đủ hồ sơ
                             công bố</h3>
@@ -1794,9 +1829,14 @@
                                 data-en="Batch traceability" data-ko="로트 추적">Truy xuất lô hàng</span></div>
                     </article>
                     <article class="st">
-                        <figure class="shot" style="aspect-ratio:2/1"><img src="img/ph/kho.jpg"
-                                                                           alt="Kho hàng của Trivo tại TP.HCM với các pallet thùng hàng xếp ngay ngắn"
-                                                                           loading="lazy"></figure>
+                        <figure class="shot fcol" style="aspect-ratio:2/1">
+                            <img src="img/ph/kho.jpg"
+                                 alt="Kho hàng của Trivo tại TP.HCM với các pallet thùng hàng xếp ngay ngắn"
+                                 loading="lazy">
+                            <img class="in" src="img/ph/kho-hover.jpg"
+                                 alt="Kho hàng của Trivo tại TP.HCM với các pallet thùng hàng xếp ngay ngắn"
+                                 loading="lazy">
+                        </figure>
                         <span class="k" data-en="Logistics" data-ko="물류">Kho vận</span>
                         <h3 data-en="About 2,000 m² of warehouse in HCMC" data-ko="호치민 약 2,000m² 물류창고">Kho khoảng 2.000
                             m² tại TP.HCM</h3>
